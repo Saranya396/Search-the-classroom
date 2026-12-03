@@ -2,20 +2,33 @@ services:
   - type: web
     name: smart-classroom-finder-api
     runtime: docker
+    region: oregon
     plan: free
     dockerfilePath: ./backend/Dockerfile
     dockerContext: ./backend
     healthCheckPath: /actuator/health
     envVars:
       - key: DB_URL
-        sync: false
+        fromDatabase:
+          name: smart-classroom-finder-db
+          property: connectionString
       - key: DB_USERNAME
-        sync: false
+        fromDatabase:
+          name: smart-classroom-finder-db
+          property: user
       - key: DB_PASSWORD
-        sync: false
+        fromDatabase:
+          name: smart-classroom-finder-db
+          property: password
       - key: JWT_SECRET
         generateValue: true
       - key: SUPER_ADMIN_BOOTSTRAP_SECRET
         generateValue: true
-      - key: FRONTEND_URL
-        sync: false
+
+databases:
+  - name: smart-classroom-finder-db
+    databaseName: smart_classroom
+    user: smart_classroom_app
+    plan: free
+    region: oregon
+    ipAllowList: []

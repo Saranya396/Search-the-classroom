@@ -42,13 +42,11 @@ Never commit .env files or production secrets.
 
 ## Deployment
 
-### Neon
-
-Create a PostgreSQL database and copy its connection string, username and password into Render environment variables. Use the pooled connection URL if available and preserve Neon SSL options. The service will run Flyway migrations on startup. Neon currently lists a free plan with 100 projects, 100 CU-hours per project monthly and 1 GB storage per project (up to 20 GB across projects); compute and transfer quotas apply ([Neon free plan update](https://neon.com/blog/how-to-make-the-most-of-neons-free-plan)).
-
 ### Render
 
-Create a Docker web service from this repository with root directory backend and Dockerfile backend/Dockerfile, or create the Blueprint from render.yaml. Free web services sleep after 15 minutes idle and can take about a minute to wake ([Render free service limits](https://render.com/docs/free)). Set the backend variables above; use the Render service port supplied as PORT. Set FRONTEND_URL to the Vercel origin. Set health check path to /actuator/health.
+The root render.yaml Blueprint creates a free Docker API service and a private Render Postgres database in Oregon. The database has 1 GB storage and expires 30 days after creation; Render provides a 14-day upgrade grace period before deleting an expired database and its data. This free database is suitable for a short demo, not long-term data retention ([Render free limits](https://render.com/docs/free)).
+
+Render connects the API to the database over its private network. The API runs Flyway migrations at startup. Free web services sleep after inactivity and may take about a minute to wake. Set FRONTEND_URL to the deployed frontend origin after deployment.
 
 ### Vercel
 
