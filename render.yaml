@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: smart-classroom-finder-api
+    runtime: docker
+    plan: free
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    healthCheckPath: /actuator/health
+    envVars:
+      - key: DB_URL
+        sync: false
+      - key: DB_USERNAME
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: SUPER_ADMIN_BOOTSTRAP_SECRET
+        generateValue: true
+      - key: FRONTEND_URL
+        sync: false

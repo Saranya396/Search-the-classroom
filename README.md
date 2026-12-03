@@ -44,15 +44,15 @@ Never commit .env files or production secrets.
 
 ### Neon
 
-Create a PostgreSQL database and copy its connection string, username and password into Render environment variables. Use the pooled connection URL if available and preserve Neon SSL options. The service will run Flyway migrations on startup. Review the free-tier limits and current account requirements in Neon before selecting a plan.
+Create a PostgreSQL database and copy its connection string, username and password into Render environment variables. Use the pooled connection URL if available and preserve Neon SSL options. The service will run Flyway migrations on startup. Neon currently lists a free plan with 100 projects, 100 CU-hours per project monthly and 1 GB storage per project (up to 20 GB across projects); compute and transfer quotas apply ([Neon free plan update](https://neon.com/blog/how-to-make-the-most-of-neons-free-plan)).
 
 ### Render
 
-Create a Docker web service from this repository with root directory backend and Dockerfile backend/Dockerfile. Set the backend variables above; use the Render service port supplied as PORT. Set FRONTEND_URL to the Vercel origin. Set health check path to /actuator/health.
+Create a Docker web service from this repository with root directory backend and Dockerfile backend/Dockerfile, or create the Blueprint from render.yaml. Free web services sleep after 15 minutes idle and can take about a minute to wake ([Render free service limits](https://render.com/docs/free)). Set the backend variables above; use the Render service port supplied as PORT. Set FRONTEND_URL to the Vercel origin. Set health check path to /actuator/health.
 
 ### Vercel
 
-Import this repository, set root directory frontend, framework preset to Vite, build command npm run build (output dist). Add VITE_API_BASE_URL with the Render API URL ending in /api. frontend/vercel.json routes SPA paths to index.html.
+Import this repository, set root directory frontend, framework preset to Vite, build command npm run build (output dist). The free Hobby plan is for personal, non-commercial use only; check that this project fits [Vercel's current terms](https://vercel.com/legal/terms). Add VITE_API_BASE_URL with the Render API URL ending in /api. frontend/vercel.json routes SPA paths to index.html.
 
 Pushes to the connected main branch can trigger deployments through each provider's Git integration. Configure frontend/backend root directories so monorepo builds use the intended subprojects.
 
