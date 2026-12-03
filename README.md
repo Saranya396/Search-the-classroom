@@ -5,7 +5,7 @@ Roomly is a responsive campus room availability app. Students can search without
 ## Repository layout
 
 - frontend/ React 19, Vite, React Router and Axios
-- backend/ Java 21, Spring Boot, REST API, BCrypt, JWT and Flyway
+- backend/ Java 21, Spring Boot, Spring Data JPA and JDBC, REST API, BCrypt, JWT and Flyway
 - PostgreSQL schema is created by Flyway. Production schema changes are versioned; Hibernate schema generation is disabled.
 
 ## Core availability rule
